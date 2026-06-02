@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#8b6f5a" />
+  <meta name="description" content="A starter PWA with install support and phone notifications." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>My PWA App</title>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">PWA Starter</p>
+      <h1>My Phone App</h1>
+      <p class="subhead">
+        Install this web app to your phone and test notifications.
+      </p>
+
+      <div class="button-row">
+        <button id="installBtn" class="primary hidden">Install App</button>
+        <button id="notifyBtn" class="secondary">Enable Notifications</button>
+      </div>
+
+      <p id="status" class="status">Loading app status...</p>
+    </section>
+
+    <section class="card">
+      <h2>Create a reminder</h2>
+      <label>
+        Reminder title
+        <input id="reminderTitle" type="text" placeholder="Example: Check wedding RSVP list" />
+      </label>
+
+      <label>
+        Seconds from now
+        <input id="reminderSeconds" type="number" min="5" value="10" />
+      </label>
+
+      <button id="scheduleBtn" class="primary full">Schedule test notification</button>
+      <p class="hint">
+        This starter schedules notifications while the app is open. True background push
+        notifications need a push service like Firebase Cloud Messaging or a small backend.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Saved reminders</h2>
+      <ul id="reminderList"></ul>
+      <button id="clearBtn" class="ghost full">Clear reminders</button>
+    </section>
+
+    <section class="card small">
+      <h2>iPhone install steps</h2>
+      <p>Open this app in Safari → Share → Add to Home Screen → open it from the new icon → enable notifications.</p>
+    </section>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
